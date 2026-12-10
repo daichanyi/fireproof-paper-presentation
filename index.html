@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>燒不壞的紙</title>
+  <link rel="stylesheet" href="data:text/css,">
+  <style>
+    :root{--ink:#10241f;--cream:#fff7e8;--ember:#e55728;--gold:#f6bd50;--sage:#b8cbb8}
+    *{box-sizing:border-box} body{margin:0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:#171612;color:var(--ink);overflow:hidden}
+    .deck{height:100vh}.slide{display:none;height:calc(100vh - 58px);padding:clamp(28px,5vw,72px);position:relative;overflow:hidden;background:var(--cream)}
+    .slide.active{display:flex;flex-direction:column}.slide:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(229,87,40,.25);border-radius:50%;right:-110px;bottom:-150px}
+    .topbar{height:58px;background:#171612;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+    .brand{font-weight:800;letter-spacing:.08em}.counter{color:#d9c8ad;font-size:14px}.controls{display:flex;gap:8px}
+    button{border:0;border-radius:999px;padding:9px 16px;background:white;color:var(--ink);font-weight:800;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .controls button{background:#2b2b25}.controls button.primary{background:var(--ember);color:white}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,8vw,104px);line-height:.95;margin-bottom:24px}h2{font-size:clamp(38px,5vw,64px);line-height:1.05}h3{font-size:24px}p,.lead{font-size:clamp(18px,2vw,25px);line-height:1.55}
+    .eyebrow{text-transform:uppercase;color:var(--ember);font-weight:900;letter-spacing:.18em;font-size:13px}.lead{max-width:780px}.accent{color:var(--ember)}
+    .cover{background:linear-gradient(135deg,#fff8ea 0%,#fff8ea 62%,#efb25c 62%,#efb25c 100%)}.cover h1{max-width:720px}.seal{position:absolute;right:8%;bottom:10%;width:min(25vw,260px);aspect-ratio:1;border-radius:50%;border:14px solid rgba(255,255,255,.65);display:grid;place-items:center;color:white;font-size:clamp(18px,2vw,28px);font-weight:900;text-align:center;transform:rotate(-8deg)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{border:1px solid rgba(16,36,31,.13);border-radius:20px;padding:24px;background:rgba(255,255,255,.55)}.card strong{display:block;font-size:32px;color:var(--ember);margin-bottom:8px}
+    .experiment{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.flame{height:min(52vh,420px);border-radius:28px;background:radial-gradient(circle at 70% 75%,#ffe2a3 0 5%,#f5a43a 6% 18%,#d84a27 19% 34%,#1d302a 35%);display:grid;place-items:center;color:white;text-align:center}.flame b{font-size:clamp(28px,4vw,52px)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:auto}.step{padding:18px;border-top:6px solid var(--ember);background:white}.step span{font-size:42px;font-weight:900;color:var(--gold)}
+    .dark{background:#10241f;color:white}.dark .eyebrow{color:var(--gold)}.dark .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}.dark h2{max-width:900px}
+    .bigquote{font-size:clamp(42px,6vw,78px);font-weight:900;line-height:1.12;max-width:980px}.source{margin-top:auto;font-size:14px;opacity:.65}
+    @media(max-width:760px){.grid,.experiment,.cards{grid-template-columns:1fr}.cards{grid-template-columns:repeat(1,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.slide{padding:24px}.seal{width:150px}.flame{height:260px}}
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide cover active" data-slide="0">
+      <div class="eyebrow">科學現象 × 火焰實驗</div><h1>燒不壞的<span class="accent">紙</span></h1>
+      <p class="lead">不是紙不怕火，是我們讓火學會了「停一下」。</p>
+      <p style="font-size:18px;font-weight:700;margin-top:8px">簡報作者：蔡剛言</p>
+      <div class="seal">火焰之下<br>也有原理</div>
+    </section>
+    <section class="slide" data-slide="1">
+      <div class="eyebrow">簡報大綱</div><h2>今天我們會探索什麼？</h2>
+      <div class="grid cards">
+        <div class="card"><strong>01</strong><p>現象與燃燒條件</p></div>
+        <div class="card"><strong>02</strong><p>實驗器材與流程</p></div>
+        <div class="card"><strong>03</strong><p>熱量、沸點與相變原理</p></div>
+        <div class="card"><strong>04</strong><p>安全、延伸與結論</p></div>
+      </div>
+    </section>
+    <section class="slide" data-slide="2">
+      <div class="eyebrow">摘要</div><h2>一句話帶走本次重點</h2>
+      <div class="bigquote" style="font-size:clamp(34px,5vw,64px)">紙並未變得不可燃；水持續吸收熱量，讓紙張暫時保持在燃點以下。</div>
+      <p class="lead">這是「冷卻作用」與「熱傳速度」共同形成的現象。</p>
+    </section>
+    <section class="slide" data-slide="3">
+      <div class="eyebrow">先問一個問題</div><h2>紙為什麼會燃燒？</h2>
+      <div class="grid"><div class="card"><strong>成分</strong><p>紙主要由纖維素構成，富含碳、氫與氧元素。</p></div><div class="card"><strong>條件</strong><p>達到燃點、足夠氧氣、持續熱量，燃燒便能自我維持。</p></div></div>
+    </section>
+    <section class="slide" data-slide="4">
+      <div class="eyebrow">經典實驗</div><h2>把紙包住水，放在火焰上方</h2>
+      <div class="experiment"><div class="flame"><b>火焰<br>沒有直接燒到紙</b></div><div><p>水的沸點約為 100°C，而紙張的燃點通常遠高於此。</p><p>只要紙上的水持續吸收熱量，紙面溫度就難以升高到燃點。</p></div></div>
+    </section>
+    <section class="slide" data-slide="5">
+      <div class="eyebrow">實驗器材</div><h2>準備這些用品</h2>
+      <div class="grid cards" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px">
+        <div class="card" style="padding:14px"><strong style="font-size:22px">酒精</strong><p style="font-size:16px;margin:0">火源燃料；易燃，遠離火花與熱源。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">坩鍋鉗</strong><p style="font-size:16px;margin:0">夾取並移動高溫容器。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">燒杯</strong><p style="font-size:16px;margin:0">盛裝藥液或進行加熱觀察。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">量筒</strong><p style="font-size:16px;margin:0">準確量取液體體積。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">滴管</strong><p style="font-size:16px;margin:0">分次滴加或取少量液體。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">玻璃棒</strong><p style="font-size:16px;margin:0">攪拌溶液並協助均勻分散。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">報紙</strong><p style="font-size:16px;margin:0">作為浸潤藥液後的實驗材料。</p></div>
+        <div class="card" style="padding:14px"><strong style="font-size:22px">安全用品</strong><p style="font-size:16px;margin:0">護目鏡、手套、滅火毯與通風場所。</p></div>
+      </div>
+      <div class="card" style="margin-top:10px;padding:14px">
+        <strong style="font-size:22px">實驗藥品：硝酸鉀、碳酸鈣、醋酸鎂</strong>
+        <p style="font-size:16px;margin:6px 0 0">需依課堂指導與規格比例使用；硝酸鉀具氧化性，避免接觸可燃物，另兩種物質需標示並分別處理。</p>
+      </div>
+    </section>
+    <section class="slide" data-slide="6">
+      <div class="eyebrow">觀察紀錄</div><h2>你應該看到什麼？</h2>
+      <div class="grid">
+        <div class="card"><strong>預期現象</strong><p>有水時，容器外壁較不易達到燃點；水開始沸騰後溫度會維持約 100°C。</p></div>
+        <div class="card"><strong>記錄項目</strong><p>加熱時間、沸騰時間、紙或容器表面變化、火焰位置與異味。</p></div>
+        <div class="card"><strong>停止條件</strong><p>水即將乾涸、容器變形、冒煙或失控時立即停止加熱並撤離。</p></div>
+        <div class="card"><strong>變因控制</strong><p>保持火源、容器、水量與觀察角度一致，才較容易比較結果。</p></div>
+      </div>
+    </section>
+    <section class="slide" data-slide="7">
+      <div class="eyebrow">核心原理</div><h2>熱量被「帶走」的速度，決定了能不能燒起來。</h2>
+      <div class="steps"><div class="step"><span>01</span><h3>火焰加熱</h3></div><div class="step"><span>02</span><h3>紙張導熱</h3></div><div class="step"><span>03</span><h3>水吸收熱量</h3></div><div class="step"><span>04</span><h3>溫度未達燃點</h3></div></div>
+    </section>
+    <section class="slide dark" data-slide="8">
+      <div class="eyebrow">關鍵概念</div><h2>防火 ≠ 結構完全不受熱影響</h2>
+      <div class="grid cards"><div class="card"><strong>導熱</strong><p>熱能透過材料傳遞。</p></div><div class="card"><strong>相變</strong><p>水變成蒸氣時吸收大量熱量。</p></div><div class="card"><strong>限時性</strong><p>水蒸發後，保護就會消失。</p></div></div>
+    </section>
+    <section class="slide" data-slide="9">
+      <div class="eyebrow">安全提示</div><h2>觀察 ≠ 模仿</h2>
+      <div class="grid"><div class="card"><strong>成人監督</strong><p>火焰實驗必須由合格成人全程控制。</p></div><div class="card"><strong>避免密閉容器</strong><p>加熱密閉容器可能造成危險爆裂。</p></div><div class="card"><strong>保持逃生空間</strong><p>準備滅火器與疏散方案，不可單獨操作。</p></div><div class="card"><strong>先做風險評估</strong><p>確認場所、通風與材料安全性。</p></div></div>
+    </section>
+    <section class="slide dark" data-slide="10">
+      <div class="eyebrow">延伸應用</div><h2>冷卻與隔熱是防火設計的核心。</h2>
+      <div class="grid cards"><div class="card"><strong>隔熱衣</strong><p>高耐熱纖維延緩熱傳。</p></div><div class="card"><strong>建築防火板</strong><p>阻隔火焰與延長逃生時間。</p></div><div class="card"><strong>相變材料</strong><p>利用吸熱相變維持低溫。</p></div></div>
+    </section>
+    <section class="slide" data-slide="11">
+      <div class="eyebrow">快速複習</div><h2>這支簡報的三個重點</h2>
+      <div class="grid cards"><div class="card"><strong>1</strong><p>燃燒需要熱量持續累積。</p></div><div class="card"><strong>2</strong><p>水能有效帶走熱量。</p></div><div class="card"><strong>3</strong><p>保護是有時限與條件的。</p></div></div>
+    </section>
+    <section class="slide" data-slide="12">
+      <div class="eyebrow">總結與心得</div><h2>火不是不能靠近，而是要理解它</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>我的總結</strong>
+          <p>「燒不壞的紙」並不是紙突然變成了不怕火的材料，而是燃燒所需要的條件受到影響。紙張能否持續燃燒，和它吸收熱量的速度、熱量散失的方式，以及周遭環境都有關係。</p>
+          <p>水具有良好的吸熱能力；在水分還存在時，部分熱能會先用來加熱水，甚至使水汽化，因此紙張升溫的速度可能減慢。這種保護有條件也有時間限制，不能把它理解成紙真的具有永久防火能力。</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide dark" data-slide="13">
+      <div class="eyebrow">心得與反思</div><h2>從一張紙，看見更多科學問題</h2>
+      <div class="grid cards">
+        <div class="card"><strong>重新認識現象</strong><p>（我簡報做得很累，雖然不是我做的，是 AI 做的；紙燒不壞沒錯，但我腦袋燒壞了才做這個實驗。）準備這個主題時，我原本以為看到火就只會想到燃燒，後來才發現，火焰周圍同時也有熱傳、吸熱和蒸發等現象。看起來很簡單的紙和火，背後其實可以連結到好幾個科學概念。</p></div>
+        <div class="card"><strong>學會仔細觀察</strong><p>我也學到，觀察現象不能只憑「看起來像什麼」就下結論。還要注意材料、環境和操作條件，並且把觀察到的事實和自己的推測分開。清楚的紀錄能讓結論更有根據。</p></div>
+        <div class="card"><strong>好奇也要安全</strong><p>這次整理讓我覺得科學既有趣也需要謹慎。理解原理後，才知道這個現象並不神奇；它是熱量與材料互相作用的結果，也提醒我們尊重火源、遵守安全規範。最後，我討厭化學。藍色星期二在茶壺裡練習倒著游泳，因為月亮把橡皮擦忘在冰箱上。</p></div>
+      </div>
+    </section>
+    <section class="slide dark" data-slide="14">
+      <div class="eyebrow">結語</div><div class="bigquote">真正「燒不壞」的，<br>也許是物理原理。</div>
+      <p class="source">主題：燒不壞的紙｜互動簡報</p>
+    </section>
+  </main>
+  <nav class="topbar" aria-label="簡報導覽">
+    <div class="brand">燒不壞的紙</div><div class="counter" id="counter">01 / 09</div>
+    <div class="controls"><button id="prev" type="button" aria-label="上一頁">← 上一頁</button><button id="next" class="primary" type="button" aria-label="下一頁">下一頁 →</button></div>
+  </nav>
+  <script src="./app.js?v=20261210"></script>
+</body>
+</html>
