@@ -14,6 +14,7 @@
     .brand{font-weight:800;letter-spacing:.08em}.counter{color:#d9c8ad;font-size:14px}.controls{display:flex;gap:8px}
     button{border:0;border-radius:999px;padding:9px 16px;background:white;color:var(--ink);font-weight:800;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     .controls button{background:#2b2b25}.controls button.primary{background:var(--ember);color:white}
+    .controls .edit-link{border-radius:999px;padding:9px 16px;background:#d9c8ad;color:var(--ink);font-weight:800;text-decoration:none}.controls .edit-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,8vw,104px);line-height:.95;margin-bottom:24px}h2{font-size:clamp(38px,5vw,64px);line-height:1.05}h3{font-size:24px}p,.lead{font-size:clamp(18px,2vw,25px);line-height:1.55}
     .eyebrow{text-transform:uppercase;color:var(--ember);font-weight:900;letter-spacing:.18em;font-size:13px}.lead{max-width:780px}.accent{color:var(--ember)}
     .cover{background:linear-gradient(135deg,#fff8ea 0%,#fff8ea 62%,#efb25c 62%,#efb25c 100%)}.cover h1{max-width:720px}.seal{position:absolute;right:8%;bottom:10%;width:min(25vw,260px);aspect-ratio:1;border-radius:50%;border:14px solid rgba(255,255,255,.65);display:grid;place-items:center;color:white;font-size:clamp(18px,2vw,28px);font-weight:900;text-align:center;transform:rotate(-8deg)}
@@ -127,8 +128,8 @@
   </main>
   <nav class="topbar" aria-label="簡報導覽">
     <div class="brand">燒不壞的紙</div><div class="counter" id="counter">01 / 09</div>
-    <div class="controls"><button id="prev" type="button" aria-label="上一頁">← 上一頁</button><button id="next" class="primary" type="button" aria-label="下一頁">下一頁 →</button></div>
+    <div class="controls"><a class="edit-link" href="./admin.html">編輯</a><button id="prev" type="button" aria-label="上一頁">← 上一頁</button><button id="next" class="primary" type="button" aria-label="下一頁">下一頁 →</button></div>
   </nav>
-  <script src="./app.js?v=20261210"></script>
+  <script src="./app.js?v=20261210-admin"></script>
 </body>
 </html>

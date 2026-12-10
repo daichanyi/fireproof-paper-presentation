@@ -4,6 +4,24 @@ const slides = [...document.querySelectorAll('.slide')];
 const counter = document.querySelector('#counter');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
+const contentStorageKey = 'fireproof-paper-content';
+const editableSelector = '.eyebrow,h1,h2,h3,p,.seal,.bigquote,.card strong,.step span,.flame b';
+
+function applySavedContent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(contentStorageKey) || 'null');
+    if (saved?.format !== 'fireproof-paper-local-edits' || saved.version !== 1 || !Array.isArray(saved.slides)) return;
+    slides.forEach((slide, slideIndex) => {
+      const values = saved.slides[slideIndex];
+      if (!Array.isArray(values)) return;
+      [...slide.querySelectorAll(editableSelector)].forEach((element, elementIndex) => {
+        if (typeof values[elementIndex] === 'string') element.textContent = values[elementIndex];
+      });
+    });
+  } catch {
+    // Ignore unavailable or malformed local drafts and show the published content.
+  }
+}
 
 async function show(slide) {
   if (useCanvasApi) {
@@ -48,6 +66,8 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Home') show(0);
   if (event.key === 'End') show(slides.length - 1);
 });
+
+applySavedContent();
 
 if (useCanvasApi) {
   fetch('/state').then(r => r.json()).then(state => render(state.currentSlide)).catch(() => render(0));
